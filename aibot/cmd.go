@@ -2,8 +2,7 @@ package aibot
 
 import (
 	"encoding/json/jsontext"
-
-	"github.com/google/uuid"
+	"uuid"
 )
 
 const (
@@ -83,5 +82,5 @@ type RespondMsg[T any] struct {
 }
 
 func ReqID(cmd string) string {
-	return cmd + "#" + uuid.NewString()
+	return cmd + "#" + uuid.NewV7().String()
 }

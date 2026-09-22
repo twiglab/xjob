@@ -1,9 +1,9 @@
 module github.com/twiglab/xjob/hdp
 
-go 1.26.0
+go 1.27.0
 
 require (
-	github.com/go-sql-driver/mysql v1.10.0
+	github.com/go-sql-driver/mysql v1.10.1
 	github.com/it512/xxl-job-exec v0.0.4
 	github.com/jmoiron/sqlx v1.4.0
 	github.com/spf13/cobra v1.10.1
@@ -26,8 +26,8 @@ require (
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/sys v0.39.0 // indirect
-	golang.org/x/text v0.32.0 // indirect
+	golang.org/x/sys v0.47.0 // indirect
+	golang.org/x/text v0.41.0 // indirect
 )
 
 replace github.com/twiglab/xjob => ../
