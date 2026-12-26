@@ -5,7 +5,7 @@ package orm
 import (
 	"context"
 
-	_ "github.com/go-sql-driver/mysql"
+	// 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 
