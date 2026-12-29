@@ -1,7 +1,5 @@
 package cfas
 
-import "time"
-
 const (
 	MINUTELY = "minutely"
 	hOURLY   = "hourly"
@@ -38,11 +36,20 @@ type CountGroupOut struct {
 // 1.8查询时间范围内的多个统计组的客流统计数据
 // ArtemisURL: /api/cfas/v2/passengerFlow/groups
 
+/*
 type PassengerFlowIn struct {
 	IDs         string    `json:"ids"`
 	Granularity string    `json:"granularity"`
 	StartTime   time.Time `json:"startTime,format:RFC3339"`
 	EndTime     time.Time `json:"endTime,format:RFC3339"`
+}
+*/
+
+type PassengerFlowIn struct {
+	IDs         string `json:"ids"`
+	Granularity string `json:"granularity"`
+	StartTime   string `json:"startTime"`
+	EndTime     string `json:"endTime"`
 }
 
 type PassengerFlowOut struct {

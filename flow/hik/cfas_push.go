@@ -77,7 +77,7 @@ func (b CfasPushBot) Run(ctx context.Context, task *xxl.Task) error {
 
 	cli := cfas.New(param.Config)
 
-	pf := cfas.PassengerFlowIn{IDs: param.IDs, Granularity: cfas.MINUTELY, StartTime: kt.OpenStart, EndTime: now}
+	pf := cfas.PassengerFlowIn{IDs: param.IDs, Granularity: cfas.MINUTELY, StartTime: cfas.RFC3339(kt.OpenStart), EndTime: cfas.RFC3339(now)}
 	pfr, err := cli.PassengerFlow(ctx, pf)
 	if err != nil {
 		return err

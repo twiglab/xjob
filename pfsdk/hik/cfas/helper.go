@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"strings"
+	"time"
 
 	"github.com/imroc/req/v3"
 )
@@ -53,4 +54,8 @@ func Collect(l []PassengerFlowOut) (int, int, int) {
 		outTotal = outTotal + o.FlowOutNum
 	}
 	return inTotal, outTotal, inTotal - outTotal
+}
+
+func RFC3339(t time.Time) string {
+	return t.Format(time.RFC3339)
 }
