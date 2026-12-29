@@ -27,7 +27,7 @@ func (o Outline) IsLast() bool {
 	return (h*60 + m) > last
 }
 
-const SummaryTpl = `
+const SummaryTpl2 = `
 # {{ .StoreName }}（{{ .StoreCode }}）营业期间客流 {{ .Now.Format "2006.01.02 15:04" }}
 {{- $item := .GroupBy.Get "1" }}
 {{- if not .IsLast}}
@@ -43,6 +43,28 @@ const SummaryTpl = `
 > 夫子庙方向（正大门到茶颜） **{{ $item.In }}** 人（入）
 {{- $item := .GroupBy.Get "45" }}
 > 长乐路方向（富春到野谷） **{{ $item.In }}** 人（入）
+`
+
+const SummaryTpl = `
+# {{ .StoreName }}（{{ .StoreCode }}）营业期间客流 {{ .Now.Format "2006.01.02 15:04" }}
+{{- $item := .GroupBy.Get "1" }}
+{{- if not .IsLast}}
+> 全场**{{ $item.In }}** (入)，**{{ $item.Out }}** (出)，场内人数 **{{ $item.Keep }}**人
+{{- else}}
+> 全场**{{ $item.In }}** (入)
+{{- end }}
+{{- $item := .GroupBy.Get "12" }}
+> 一号门 **{{ $item.In }}** 人（入）
+{{- $item := .GroupBy.Get "23" }}
+> 二号门 **{{ $item.In }}** 人（入）
+{{- $item := .GroupBy.Get "50" }}
+> 三号门 **{{ $item.In }}** 人（入）
+{{- $item := .GroupBy.Get "45" }}
+> 北边（长乐路） **{{ $item.In }}** 人（入）
+{{- $item := .GroupBy.Get "44" }}
+> 西边（箍桶巷） **{{ $item.In }}** 人（入）
+{{- $item := .GroupBy.Get "47" }}
+> 南边（磊功巷） **{{ $item.In }}** 人（入）
 `
 
 type CfasPushBotPatam struct {

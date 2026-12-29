@@ -1,6 +1,3 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-*/
 package cmd
 
 import (
@@ -40,7 +37,8 @@ func run() error {
 		DBx: dbx(),
 	}
 
-	var push hik.CfasPushBot = hik.NewCfasPushBot()
+	push := hik.NewCfasPushBot()
+
 	exec.RegTask(j.Name(), task(j))
 	exec.RegTask(push.Name(), task(push))
 
